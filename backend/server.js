@@ -1,16 +1,13 @@
-import express from 'express';
-import cors from 'cors';
-import taskRoutes from './Routes/taskRoutes.js';
-import db from './Config/db.js';
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-app.use('/',taskRoutes);
+app.use("/auth", require("./Routes/authRoutes"));
+app.use("/tasks", require("./Routes/taskRoutes"));
 
-const PORT=3000;
-app.listen(PORT, ()=> {
-    console.log(`Backend listening at http://localhost:${PORT}`);
-});
+app.listen(5000, () => console.log("Server running on port 5000"));

@@ -1,19 +1,15 @@
-import mysql from 'mysql2';
+const mysql = require("mysql2");
 
-const db=mysql.createConnection({
-    host:'localhost',
-    user:'root',
-    password:'password',
-    database:'todo2'
+const db = mysql.createConnection({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
 });
 
-db.connect((err) => {
-    if(err){
-        console.error("Mysql connection failed",err);
-    }
-    else{
-        console.log("Mysql connected successfully");
-    }
-})
+db.connect(err => {
+    if (err) throw err;
+    console.log("Connected to MySQL");
+});
 
-export default db;
+module.exports = db;
